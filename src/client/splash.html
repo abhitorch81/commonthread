@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Common Thread</title>
+    <link rel="stylesheet" href="./style.css" />
+    <style>
+      html,
+      body {
+        height: 100%;
+        overflow: hidden;
+      }
+      body {
+        display: grid;
+        place-items: center;
+      }
+      .hero {
+        width: 100%;
+        max-width: 420px;
+        padding: 10px 16px;
+        text-align: center;
+        display: grid;
+        gap: 8px;
+      }
+      .hero h1 {
+        font-size: 24px;
+      }
+      .hero .sub {
+        font-size: 12.5px;
+      }
+      .mini {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4px;
+      }
+      .mini i {
+        height: 22px;
+        border-radius: 6px;
+        animation: drop 0.5s both;
+      }
+      .mini i:nth-child(-n + 4) {
+        background: var(--amber);
+      }
+      .mini i:nth-child(n + 5):nth-child(-n + 8) {
+        background: var(--moss);
+        animation-delay: 0.08s;
+      }
+      .mini i:nth-child(n + 9):nth-child(-n + 12) {
+        background: var(--sky);
+        animation-delay: 0.16s;
+      }
+      .mini i:nth-child(n + 13) {
+        background: var(--orchid);
+        animation-delay: 0.24s;
+      }
+      .stats {
+        color: var(--muted);
+        font-size: 12.5px;
+        min-height: 1.2em;
+        margin: 0;
+      }
+      #play {
+        font-size: 16px;
+        padding: 10px 22px;
+        min-height: 44px;
+      }
+      @media (max-height: 300px) {
+        .mini {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hero">
+      <div>
+        <h1>🧵 Common Thread</h1>
+        <p class="sub">16 tiles. 4 hidden groups. One new puzzle every day, woven by the community.</p>
+      </div>
+      <div class="mini" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <button id="play" class="btn primary">Play today’s puzzle</button>
+      <p id="stats" class="stats"></p>
+    </div>
+    <script type="module" src="./splash.ts"></script>
+  </body>
+</html>

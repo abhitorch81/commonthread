@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Common Thread</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="app" aria-live="polite">
+      <header class="top">
+        <div class="brand">
+          <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="17" fill="var(--amber)" />
+            <path d="M6 24c5-9 9 7 14-2s9 7 14-3" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" />
+          </svg>
+          <div>
+            <h1>Common Thread</h1>
+            <p id="dayLabel" class="sub">Loading today’s puzzle…</p>
+          </div>
+        </div>
+        <div id="streakChip" class="chip" hidden title="Daily win streak"></div>
+      </header>
+
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button role="tab" id="tab-play" aria-selected="true" data-view="play">Play</button>
+        <button role="tab" id="tab-weave" aria-selected="false" data-view="weave">Weave</button>
+        <button role="tab" id="tab-board" aria-selected="false" data-view="board">Board</button>
+      </nav>
+
+      <main>
+        <section id="view-play" class="view" role="tabpanel" aria-labelledby="tab-play">
+          <p id="prompt" class="prompt">Find four groups of four tiles that share a common thread.</p>
+          <div id="board" class="board" role="group" aria-label="Puzzle tiles"></div>
+          <div class="meta">
+            <span id="mistakeLabel">Mistakes left</span>
+            <span id="dots" class="dots" aria-hidden="true"></span>
+          </div>
+          <div class="controls">
+            <button id="btnShuffle" class="btn">Shuffle</button>
+            <button id="btnClear" class="btn">Deselect</button>
+            <button id="btnSubmit" class="btn primary" disabled>Submit</button>
+          </div>
+          <button id="btnResult" class="link" hidden>View results</button>
+        </section>
+
+        <section id="view-weave" class="view" role="tabpanel" aria-labelledby="tab-weave" hidden>
+          <h2>Weave a puzzle</h2>
+          <p class="hint">
+            The community writes tomorrow’s puzzle. Vote for your favourite below, or weave your own. The
+            most-voted puzzle goes live at midnight UTC and its author earns the <b>Thread Weaver</b> flair.
+          </p>
+          <h3>Up for vote</h3>
+          <div id="subs" class="subs"></div>
+          <h3>Submit yours</h3>
+          <form id="weaveForm" class="weave" autocomplete="off" novalidate></form>
+        </section>
+
+        <section id="view-board" class="view" role="tabpanel" aria-labelledby="tab-board" hidden>
+          <h2>Today’s board</h2>
+          <p class="hint">Fewest mistakes first, then fastest time. Only solved puzzles are ranked.</p>
+          <ol id="boardList" class="rows"></ol>
+          <div id="statsBox" class="statsBox"></div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="assertive"></div>
+    <div id="overlay" class="overlay" hidden>
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" id="sheet"></div>
+    </div>
+    <script type="module" src="./game.ts"></script>
+  </body>
+</html>
